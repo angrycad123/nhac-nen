@@ -3,31 +3,67 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<title>Background Music</title>
-</head>
-<body style="margin:0;background:transparent">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-<audio id="music" autoplay loop preload="auto">
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 55px;
+  height: 55px;
+  overflow: hidden;
+  background: transparent;
+}
+
+#musicButton {
+  display: block;
+  width: 42px;
+  height: 42px;
+  margin: 5px;
+  border: none;
+  border-radius: 50%;
+  background: #222;
+  color: white;
+  font-size: 21px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px #777;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop preload="auto">
   <source src="./music.mp3" type="audio/mpeg">
 </audio>
 
+<button id="musicButton">🎵</button>
+
 <script>
-const music = document.getElementById("music");
-music.volume = 0.5;
+const audio = document.getElementById("bgMusic");
+const btn = document.getElementById("musicButton");
 
-async function playMusic() {
-  try {
-    await music.play();
-  } catch (e) {
-    console.log("Autoplay bị trình duyệt chặn");
-  }
-}
+audio.volume = 0.5;
 
-playMusic();
+// Thử tự động phát
+audio.play().catch(() => {
+  console.log("Chờ khách nhấn nút bật nhạc");
+});
 
-document.addEventListener("visibilitychange", () => {
-  if (!document.hidden && music.paused) {
-    playMusic();
+// Nhấn nút để bật hoặc tắt
+btn.addEventListener("click", async () => {
+  if (audio.paused) {
+    try {
+      await audio.play();
+      btn.innerHTML = "♫";
+      btn.style.background = "#16834a";
+    } catch (error) {
+      btn.innerHTML = "🎵";
+    }
+  } else {
+    audio.pause();
+    btn.innerHTML = "🎵";
+    btn.style.background = "#222";
   }
 });
 </script>
