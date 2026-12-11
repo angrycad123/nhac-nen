@@ -5,29 +5,26 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Nhạc nền</title>
-
 <style>
 html, body {
   margin: 0;
   padding: 0;
-  width: 100%;
-  height: 100%;
+  width: 55px;
+  height: 55px;
   overflow: hidden;
   background: transparent;
-  font-family: Arial, sans-serif;
 }
 
 #musicButton {
-  display: block;
-  width: 48px;
-  height: 48px;
-  margin: 4px;
+  display: none;
+  width: 45px;
+  height: 45px;
+  margin: 5px;
   border: none;
   border-radius: 50%;
   background: #222;
   color: white;
-  font-size: 24px;
+  font-size: 22px;
   cursor: pointer;
 }
 </style>
@@ -39,7 +36,7 @@ html, body {
   <source src="./music.mp3" type="audio/mpeg">
 </audio>
 
-<button id="musicButton">🎵</button>
+<button id="musicButton" aria-label="Bật nhạc nền">🎵</button>
 
 <script>
 const music = document.getElementById("music");
@@ -47,30 +44,18 @@ const button = document.getElementById("musicButton");
 
 music.volume = 0.5;
 
-// Luôn hiện nút trong giai đoạn kiểm tra
-button.style.display = "block";
-
-// Thử tự động phát nhạc
 music.play().then(() => {
-  button.innerHTML = "♫";
-}).catch((error) => {
-  console.log("Tự động phát bị chặn:", error);
+  button.style.display = "none";
+}).catch(() => {
+  button.style.display = "block";
 });
 
-// Nhấn nút để bật hoặc tắt nhạc
 button.addEventListener("click", async () => {
   try {
-    if (music.paused) {
-      await music.play();
-      button.innerHTML = "♫";
-      button.style.background = "#16834a";
-    } else {
-      music.pause();
-      button.innerHTML = "🎵";
-      button.style.background = "#222";
-    }
+    await music.play();
+    button.style.display = "none";
   } catch (error) {
-    button.innerHTML = "!";
+    button.textContent = "!";
   }
 });
 </script>
