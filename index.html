@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+}
+
+#musicButton {
+  display: none;
+  position: fixed;
+  right: 5px;
+  bottom: 5px;
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 50%;
+  background: #222;
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" autoplay loop preload="auto">
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicButton">🎵</button>
+
+<script>
+const music = document.getElementById("music");
+const button = document.getElementById("musicButton");
+
+music.volume = 0.5;
+
+music.play().then(() => {
+  button.style.display = "none";
+}).catch(() => {
+  button.style.display = "block";
+});
+
+button.addEventListener("click", async () => {
+  try {
+    await music.play();
+    button.style.display = "none";
+  } catch (error) {
+    button.textContent = "!";
+  }
+});
+</script>
+
+</body>
+</html>
